@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg"
+    tools:context=".PasanganActivity">
+
+    <!-- TITLE -->
+    <ImageView
+        android:id="@+id/imgTitle"
+        android:layout_width="300dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="60dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:src="@drawable/titlepasangan"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- DESKRIPSI -->
+    <ImageView
+        android:id="@+id/imgDesc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:src="@drawable/deskpasangan"
+        app:layout_constraintTop_toBottomOf="@id/imgTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- GRID AKSARA -->
+    <GridLayout
+        android:id="@+id/gridPasangan"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="16dp"
+        android:alignmentMode="alignMargins"
+        android:columnCount="5"
+        android:useDefaultMargins="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgDesc">
+
+        <!-- ITEM AKSARA (CONTOH 1) -->
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:tag="ho"
+            android:scaleType="fitCenter"
+            android:src="@drawable/pha" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="no"
+            android:src="@drawable/pna" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="co"
+            android:src="@drawable/pca" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="ro"
+            android:src="@drawable/pra" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="ko"
+            android:src="@drawable/pka" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="do"
+            android:src="@drawable/pda" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="to"
+            android:src="@drawable/pta" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="so"
+            android:src="@drawable/psa" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="wo"
+            android:src="@drawable/pwa" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="lo"
+            android:src="@drawable/pla" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="po"
+            android:src="@drawable/ppa" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="dho"
+            android:src="@drawable/pdha" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="jo"
+            android:src="@drawable/pja" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="yo"
+            android:src="@drawable/pya" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="nyo"
+            android:src="@drawable/pnya" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="mo"
+            android:src="@drawable/pma" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="go"
+            android:src="@drawable/pga" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="bo"
+            android:src="@drawable/pba" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="tho"
+            android:src="@drawable/ptha" />
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:tag="ngo"
+            android:src="@drawable/pnga" />
+
+        <!-- COPY 20x SESUAI AKSARA -->
+    </GridLayout>
+
+    <ImageView
+        android:id="@+id/imgDescBawah"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:layout_marginTop="10dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:src="@drawable/deskbawah"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/gridPasangan" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

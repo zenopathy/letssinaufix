@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <!-- JUDUL LEVEL -->
+    <ImageView
+        android:id="@+id/imgTitle"
+        android:layout_width="300dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="60dp"
+        android:layout_gravity="center_horizontal"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:src="@drawable/titlelvllima" />
+
+    <!-- GAMBAR SOAL -->
+    <ImageView
+        android:id="@+id/imageSoal"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="16dp"
+        android:scaleType="centerInside"
+        android:contentDescription="Aksara Jawa" />
+
+    <!-- HASIL SPEECH -->
+    <TextView
+        android:id="@+id/tvHasil"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tekan tombol lalu ucapkan jawaban"
+        android:textSize="18sp"
+        android:textColor="@color/black"
+        android:gravity="center"
+        android:padding="16dp"
+        android:layout_marginTop="12dp" />
+
+    <!-- TOMBOL REKAM -->
+<!--    <Button-->
+<!--        android:id="@+id/btnRekam"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="🎤 Rekam Jawaban"-->
+<!--        android:layout_marginTop="24dp"-->
+<!--        android:backgroundTint="#B88C4A"-->
+<!--        android:textColor="#FFFFFF" />-->
+
+    <ImageButton
+        android:id="@+id/btnRekam"
+        android:layout_width="200dp"
+        android:layout_height="56dp"
+        android:background="@android:color/transparent"
+        android:src="@drawable/rekam"
+        android:scaleType="fitCenter"
+        android:layout_marginBottom="16dp"/>
+
+</LinearLayout>

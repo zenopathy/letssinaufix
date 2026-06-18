@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AksaraKeyBtn">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_margin">0dp</item>
+        <item name="android:background">@android:color/transparent</item>
+<!--        <item name="android:background">@drawable/bg_key</item>-->
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+</resources>

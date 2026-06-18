@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="320dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_popup"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center">
+
+    <ImageView
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:src="@drawable/iconsalah"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hampir Benar 😢"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#C62828"
+        android:layout_marginBottom="8dp" />
+
+    <!-- INI YANG DIPANGGIL DARI KODE -->
+
+
+    <TextView
+        android:id="@+id/txtJawabanBenar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="18sp"/>
+
+
+    <ImageButton
+        android:id="@+id/btnOk"
+        android:layout_width="120dp"
+        android:layout_height="48dp"
+        android:scaleType="fitCenter"
+        android:background="@android:color/transparent"
+        android:src="@drawable/ok" />
+</LinearLayout>

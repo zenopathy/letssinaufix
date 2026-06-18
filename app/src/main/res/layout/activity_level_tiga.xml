@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@drawable/bg"
+    android:padding="16dp">
+
+    <!-- JUDUL -->
+    <ImageView
+        android:id="@+id/imgTitle"
+        android:layout_width="300dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginBottom="24dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:src="@drawable/titlelvltiga" />
+
+    <!-- SOAL -->
+    <TextView
+        android:id="@+id/txtSoal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="JAYANYA"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#4E342E"
+        android:padding="12dp"
+        android:background="@drawable/bg_white_round"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- JAWABAN AKSARA -->
+    <LinearLayout
+        android:id="@+id/layoutJawaban"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="12dp"
+        android:background="@drawable/bg_white_round"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- BUTTON OK -->
+    <ImageButton
+        android:id="@+id/btnSubmit"
+        android:layout_width="200dp"
+        android:layout_height="56dp"
+        android:background="@android:color/transparent"
+        android:src="@drawable/ok"
+        android:scaleType="fitCenter"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- KEYBOARD AKSARA -->
+    <GridLayout
+        android:id="@+id/gridKeyboard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="5"
+        android:layout_marginTop="20dp"
+        android:padding="20dp"
+        android:background="@android:color/transparent">
+
+        <!-- BARIS 1 -->
+        <ImageButton android:id="@+id/key_ha" style="@style/AksaraKeyBtn" android:src="@drawable/ha"/>
+        <ImageButton android:id="@+id/key_na" style="@style/AksaraKeyBtn" android:src="@drawable/na"/>
+        <ImageButton android:id="@+id/key_ca" style="@style/AksaraKeyBtn" android:src="@drawable/ca"/>
+        <ImageButton android:id="@+id/key_ra" style="@style/AksaraKeyBtn" android:src="@drawable/ra"/>
+        <ImageButton android:id="@+id/key_ka" style="@style/AksaraKeyBtn" android:src="@drawable/ka"/>
+
+        <!-- BARIS 2 -->
+        <ImageButton android:id="@+id/key_da" style="@style/AksaraKeyBtn" android:src="@drawable/da"/>
+        <ImageButton android:id="@+id/key_ta" style="@style/AksaraKeyBtn" android:src="@drawable/ta"/>
+        <ImageButton android:id="@+id/key_sa" style="@style/AksaraKeyBtn" android:src="@drawable/sa"/>
+        <ImageButton android:id="@+id/key_wa" style="@style/AksaraKeyBtn" android:src="@drawable/wa"/>
+        <ImageButton android:id="@+id/key_la" style="@style/AksaraKeyBtn" android:src="@drawable/la"/>
+
+        <!-- BARIS 3 -->
+        <ImageButton android:id="@+id/key_pa" style="@style/AksaraKeyBtn" android:src="@drawable/pa"/>
+        <ImageButton android:id="@+id/key_dha" style="@style/AksaraKeyBtn" android:src="@drawable/dha"/>
+        <ImageButton android:id="@+id/key_ja" style="@style/AksaraKeyBtn" android:src="@drawable/ja"/>
+        <ImageButton android:id="@+id/key_ya" style="@style/AksaraKeyBtn" android:src="@drawable/ya"/>
+        <ImageButton android:id="@+id/key_nya" style="@style/AksaraKeyBtn" android:src="@drawable/nya"/>
+
+        <!-- BARIS 4 -->
+        <ImageButton android:id="@+id/key_ma" style="@style/AksaraKeyBtn" android:src="@drawable/ma"/>
+        <ImageButton android:id="@+id/key_ga" style="@style/AksaraKeyBtn" android:src="@drawable/ga"/>
+        <ImageButton android:id="@+id/key_ba" style="@style/AksaraKeyBtn" android:src="@drawable/ba"/>
+        <ImageButton android:id="@+id/key_tha" style="@style/AksaraKeyBtn" android:src="@drawable/tha"/>
+        <ImageButton android:id="@+id/key_nga" style="@style/AksaraKeyBtn" android:src="@drawable/nga"/>
+
+    </GridLayout>
+
+</LinearLayout>

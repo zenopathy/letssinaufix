@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="@drawable/bg">
+
+    <!-- NAMA USER -->
+    <TextView
+        android:id="@+id/txtNama"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Selamat Siswa!"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#4E342E"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- BADGE -->
+    <ImageView
+        android:id="@+id/imgMedal"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- BENAR -->
+    <TextView
+        android:id="@+id/txtBenar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Benar : 0"
+        android:textSize="18sp"
+        android:textColor="#2E7D32"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- SALAH -->
+    <TextView
+        android:id="@+id/txtSalah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Salah : 0"
+        android:textSize="18sp"
+        android:textColor="#C62828"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- NILAI -->
+    <TextView
+        android:id="@+id/txtNilai"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nilai : 0"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#FB8C00"
+        android:layout_marginTop="12dp"/>
+
+</LinearLayout>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg">
+
+    <!-- ===== JUDUL ===== -->
+    <ImageView
+        android:id="@+id/imgTitleGaleri"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:adjustViewBounds="true"
+        android:src="@drawable/titlegaleri"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- ===== GRID MEDAL (CENTER) ===== -->
+    <GridLayout
+        android:id="@+id/gridMedal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="80dp"
+        android:alignmentMode="alignMargins"
+        android:columnCount="3"
+        android:gravity="center"
+
+        android:useDefaultMargins="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imgTitleGaleri">
+
+        <!-- ===== LEVEL 1 ===== -->
+        <ImageView
+            android:id="@+id/bronzeLv1"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/bronze1"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/silverLv1"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/silver1"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/goldLv1"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/gold1"
+            android:visibility="invisible" />
+
+        <!-- ===== LEVEL 2 ===== -->
+        <ImageView
+            android:id="@+id/bronzeLv2"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/bronze2"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/silverLv2"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/silver2"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/goldLv2"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/gold2"
+            android:visibility="invisible" />
+
+        <!-- ===== LEVEL 3 ===== -->
+        <ImageView
+            android:id="@+id/bronzeLv3"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/bronze3"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/silverLv3"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/silver3"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/goldLv3"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/gold3"
+            android:visibility="invisible" />
+
+        <!-- ===== LEVEL 4 ===== -->
+        <ImageView
+            android:id="@+id/bronzeLv4"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/bronze4"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/silverLv4"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/silver4"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/goldLv4"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/gold4"
+            android:visibility="invisible" />
+
+        <!-- ===== LEVEL 5 ===== -->
+        <ImageView
+            android:id="@+id/bronzeLv5"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/bronze5"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/silverLv5"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/silver5"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/goldLv5"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/gold5"
+            android:visibility="invisible" />
+
+    </GridLayout>
+    ```
+
+</androidx.constraintlayout.widget.ConstraintLayout>
