@@ -9,6 +9,8 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import id.ac.stiki.doleno.letssinau.dao.Level2Dao
+import id.ac.stiki.doleno.letssinau.model.Level2Question
 
 class LevelDua : AppCompatActivity() {
 
@@ -24,23 +26,8 @@ class LevelDua : AppCompatActivity() {
     private var score = 0
     private val totalSoal = 15
 
-    private val questions = listOf(
-        Question(R.drawable.soall1, "hanaca"),
-        Question(R.drawable.soall2, "canaha"),
-        Question(R.drawable.soall3, "nahaca"),
-        Question(R.drawable.soall4, "lawasa"),
-        Question(R.drawable.soall5, "sawala"),
-        Question(R.drawable.soall6, "dadawa"),
-        Question(R.drawable.soall7, "jayanya"),
-        Question(R.drawable.soall8, "mathatha"),
-        Question(R.drawable.soall9, "thangatha"),
-        Question(R.drawable.soall10, "ngabatha"),
-        Question(R.drawable.soall11, "nyamatha"),
-        Question(R.drawable.soall12, "dajaya"),
-        Question(R.drawable.soall13, "caraka"),
-        Question(R.drawable.soall14, "kanaka"),
-        Question(R.drawable.soall15, "matata")
-    ).shuffled()
+    private lateinit var level2Dao: Level2Dao
+    private lateinit var questionList: MutableList<Level2Question>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +39,9 @@ class LevelDua : AppCompatActivity() {
 
         // init clik
         clickSound = MediaPlayer.create(this, R.raw.allclick)
+
+        level2Dao = Level2Dao(this)
+        questionList = level2Dao.getAllQuestions()
 
         loadQuestion()
         showLevel2InfoPopup()
@@ -90,25 +80,61 @@ class LevelDua : AppCompatActivity() {
         effectSound?.start()
     }
 
+    private fun getDrawableId(name: String): Int {
+        return resources.getIdentifier(
+            name,
+            "drawable",
+            packageName
+        )
+    }
+
     // memuat soal
     private fun loadQuestion() {
-        imageQuestion.setImageResource(questions[currentIndex].imageRes)
+
+        val question = questionList[currentIndex]
+
+        imageQuestion.setImageResource(
+            getDrawableId(question.questionImage)
+        )
+
         edtJawaban.setText("")
+
     }
 
     // cek jawaban
     private fun checkAnswer() {
-        val userAnswer = edtJawaban.text.toString().trim().lowercase()
-        val correctAnswer = questions[currentIndex].answer
+
+        val question = questionList[currentIndex]
+
+        val userAnswer = edtJawaban.text
+            .toString()
+            .trim()
+            .lowercase()
+
+        val correctAnswer = question.answer
 
         if (userAnswer == correctAnswer) {
+
             score++
+
             playEffect(R.raw.benar)
-            showResultPopup(true, correctAnswer)
+
+            showResultPopup(
+                true,
+                correctAnswer
+            )
+
         } else {
+
             playEffect(R.raw.salah)
-            showResultPopup(false, correctAnswer)
+
+            showResultPopup(
+                false,
+                correctAnswer
+            )
+
         }
+
     }
 
     // popup untuk jawaban salah dan benar
@@ -129,7 +155,7 @@ class LevelDua : AppCompatActivity() {
             dialog.dismiss()
             currentIndex++
 
-            if (currentIndex < totalSoal) {
+            if (currentIndex < questionList.size) {
                 loadQuestion()
             } else {
                 finishQuiz()
@@ -211,9 +237,4 @@ class LevelDua : AppCompatActivity() {
         effectSound?.release()
         effectSound = null
     }
-
-    data class Question(
-        val imageRes: Int,
-        val answer: String
-    )
 }

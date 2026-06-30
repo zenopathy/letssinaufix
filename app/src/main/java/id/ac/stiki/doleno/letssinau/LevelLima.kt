@@ -13,6 +13,8 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.*
+import id.ac.stiki.doleno.letssinau.dao.Level5Dao
+import id.ac.stiki.doleno.letssinau.model.Level5Question
 
 class LevelLima : AppCompatActivity() {
 
@@ -20,28 +22,16 @@ class LevelLima : AppCompatActivity() {
     private lateinit var btnRekam: ImageButton
     private lateinit var tvHasil: TextView
 
+    private lateinit var level5Dao: Level5Dao
+
+    private lateinit var questionList: MutableList<Level5Question>
+
     private var indexSoal = 0
     private var jumlahBenar = 0
     private var jumlahSalah = 0
     private val totalSoal = 15
 
-    private val soalList = listOf(
-        "nusa" to R.drawable.nusa,
-        "bawa" to R.drawable.bawa,
-        "bata" to R.drawable.bata,
-        "dara" to R.drawable.dara,
-        "gama" to R.drawable.gama,
-        "lama" to R.drawable.lama,
-        "rasa" to R.drawable.rasa,
-        "saka" to R.drawable.saka,
-        "kuda" to R.drawable.kuda,
-        "podo" to R.drawable.podo,
-        "hono" to R.drawable.hono,
-        "cara" to R.drawable.cara,
-        "jaga" to R.drawable.jaga,
-        "tata" to R.drawable.tata,
-        "wana" to R.drawable.wana
-    )
+
 
     private lateinit var speechRecognizer: SpeechRecognizer
 
@@ -62,6 +52,10 @@ class LevelLima : AppCompatActivity() {
         soundBenar = MediaPlayer.create(this, R.raw.benar)
         soundSalah = MediaPlayer.create(this, R.raw.salah)
         soundFinish = MediaPlayer.create(this, R.raw.hasil)
+
+        level5Dao = Level5Dao(this)
+
+        questionList = level5Dao.getAllQuestions()
 
         cekPermission()
         setupSpeech()
@@ -90,13 +84,26 @@ class LevelLima : AppCompatActivity() {
         dialog.show()
     }
 
+    private fun getDrawableId(name: String): Int {
+        return resources.getIdentifier(
+            name,
+            "drawable",
+            packageName
+        )
+    }
 
     private fun tampilkanSoal() {
-        imageSoal.setImageResource(soalList[indexSoal].second)
+
+        val question = questionList[indexSoal]
+
+        imageSoal.setImageResource(
+            getDrawableId(question.questionImage)
+        )
+
     }
 
     private fun cekJawaban(jawabanUser: String) {
-        val jawabanBenar = soalList[indexSoal].first
+        val jawabanBenar = questionList[indexSoal].answer
 
         val similarityScore = similarity(jawabanUser, jawabanBenar)
         val persen = (similarityScore * 100).toInt()
@@ -157,7 +164,7 @@ class LevelLima : AppCompatActivity() {
 
 
     private fun lanjutSoal() {
-        if (indexSoal < soalList.lastIndex) {
+        if (indexSoal < questionList.lastIndex) {
             indexSoal++
             tampilkanSoal()
         } else {
@@ -221,7 +228,7 @@ class LevelLima : AppCompatActivity() {
             }
         }
 
-        editor.commit() // 🔥 pakai commit biar langsung tersimpan
+        editor.commit() // pakai commit biar langsung tersimpan
 
         dialog.findViewById<Button>(R.id.btnOk).setOnClickListener {
             dialog.dismiss()

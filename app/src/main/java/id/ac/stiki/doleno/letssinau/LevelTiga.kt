@@ -8,6 +8,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import id.ac.stiki.doleno.letssinau.dao.Level3Dao
+import id.ac.stiki.doleno.letssinau.model.Level3Question
 
 class LevelTiga : AppCompatActivity() {
 
@@ -27,32 +29,10 @@ class LevelTiga : AppCompatActivity() {
     private var benar = 0
     private var salah = 0
     private val jawabanUser = StringBuilder()
+    private lateinit var level3Dao: Level3Dao
+    private lateinit var questionList: MutableList<Level3Question>
 
-    // declare soal
-    private val soalList = listOf(
-        "JAYANYA", "RABASA", "RAMAYANA", "BANANA", "KAYANA",
-        "DAKATA", "BATHARA", "NAMARA", "SAPAJAYA", "WAYALARA",
-        "PASAJA", "JANABA", "BAYATHA", "KANA", "NYAWA"
-    )
 
-    // list jawaban
-    private val jawabanList = listOf(
-        listOf("ja", "ya", "nya"),
-        listOf("ra", "ba", "sa"),
-        listOf("ra", "ma", "ya", "na"),
-        listOf("ba", "na", "na"),
-        listOf("ka", "ya", "na"),
-        listOf("da", "ka", "ta"),
-        listOf("ba", "tha", "ra"),
-        listOf("na", "ma", "ra"),
-        listOf("sa", "pa", "ja", "ya"),
-        listOf("wa", "ya", "la", "ra"),
-        listOf("pa", "sa", "ja"),
-        listOf("ja", "na", "ba"),
-        listOf("ba", "ya", "tha"),
-        listOf("ka", "na"),
-        listOf("nya", "wa")
-    )
 
     // map aksara
     private val aksaraMap = mapOf(
@@ -90,6 +70,9 @@ class LevelTiga : AppCompatActivity() {
         soundBenar = MediaPlayer.create(this, R.raw.benar)
         soundSalah = MediaPlayer.create(this, R.raw.salah)
         soundHasil = MediaPlayer.create(this, R.raw.hasil)
+
+        level3Dao = Level3Dao(this)
+        questionList = level3Dao.getAllQuestions()
 
         loadSoal()
         showLevel3InfoPopup()
@@ -138,9 +121,15 @@ class LevelTiga : AppCompatActivity() {
 
 
     private fun loadSoal() {
-        txtSoal.text = soalList[indexSoal]
+
+        val question = questionList[indexSoal]
+
+        txtSoal.text = question.questionText
+
         jawabanUser.clear()
+
         layoutJawaban.removeAllViews()
+
     }
 
     private fun setKey(id: Int, value: String) {
@@ -158,38 +147,72 @@ class LevelTiga : AppCompatActivity() {
     }
 
     private fun cekJawaban() {
+
+        val question = questionList[indexSoal]
+
         val user = jawabanUser.toString().trim()
-        val kunci = jawabanList[indexSoal].joinToString(" ")
+
+        val kunci = question.answerSequence
 
         if (user == kunci) {
+
             benar++
+
             soundBenar.start()
-            showPopup(true, jawabanList[indexSoal])
+
+            showPopup(
+                true,
+                correctAnswer = kunci
+            )
+
         } else {
+
             salah++
+
             soundSalah.start()
-            showPopup(false, jawabanList[indexSoal])
+
+            showPopup(
+                false,
+                correctAnswer = kunci
+            )
+
         }
+
     }
 
-    private fun showPopup(isBenar: Boolean, jawabanBenar: List<String>) {
+    private fun showPopup(isBenar: Boolean, correctAnswer: String) {
+
         val dialog = Dialog(this)
+
         dialog.setContentView(
-            if (isBenar) R.layout.popup_benar else R.layout.dialog_salahhh
+            if (isBenar) R.layout.popup_benar
+            else R.layout.dialog_salahhh
         )
+
         dialog.setCancelable(false)
 
         if (!isBenar) {
-            val layoutBenar = dialog.findViewById<LinearLayout>(R.id.layoutJawabanBenar)
+
+            val layoutBenar =
+                dialog.findViewById<LinearLayout>(R.id.layoutJawabanBenar)
+
             layoutBenar.removeAllViews()
 
+            val jawabanBenar = correctAnswer.split(" ")
+
             for (aksara in jawabanBenar) {
+
                 val img = ImageView(this)
+
                 img.setImageResource(aksaraMap[aksara]!!)
-                img.layoutParams = LinearLayout.LayoutParams(100, 100).apply {
-                    setMargins(8, 8, 8, 8)
-                }
+
+                img.layoutParams =
+                    LinearLayout.LayoutParams(100, 100).apply {
+                        setMargins(8, 8, 8, 8)
+                    }
+
                 layoutBenar.addView(img)
+
             }
         }
 
@@ -203,7 +226,7 @@ class LevelTiga : AppCompatActivity() {
 
     private fun nextSoal() {
         indexSoal++
-        if (indexSoal < soalList.size) {
+        if (indexSoal < questionList.size) {
             loadSoal()
         } else {
             soundHasil.start()

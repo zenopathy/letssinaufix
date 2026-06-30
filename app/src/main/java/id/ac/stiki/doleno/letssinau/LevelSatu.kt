@@ -7,12 +7,17 @@ import android.os.Bundle
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import id.ac.stiki.doleno.letssinau.dao.Level1Dao
+import id.ac.stiki.doleno.letssinau.model.Level1Question
 
 class LevelSatu : AppCompatActivity() {
 
     private lateinit var questionImage: ImageView
     private lateinit var answerButtons: List<ImageButton>
+    private lateinit var level1Dao: Level1Dao
+    private lateinit var questionList: MutableList<Level1Question>
 
     // declare audio
     private lateinit var clickSound: MediaPlayer
@@ -21,8 +26,6 @@ class LevelSatu : AppCompatActivity() {
     private var currentIndex = 0
     private var score = 0
     private val totalSoal = 15
-
-    private lateinit var shuffledQuestions: MutableList<Question>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,7 +41,9 @@ class LevelSatu : AppCompatActivity() {
         // init click sound
         clickSound = MediaPlayer.create(this, R.raw.allclick)
 
-        shuffledQuestions = getQuestions().shuffled().toMutableList()
+        level1Dao = Level1Dao(this)
+
+        questionList = level1Dao.getAllQuestions()
 
         answerButtons.forEachIndexed { index, button ->
             button.setOnClickListener {
@@ -47,6 +52,17 @@ class LevelSatu : AppCompatActivity() {
             }
         }
 
+        if(questionList.isEmpty()){
+            Toast.makeText(
+                this,
+                "Data soal tidak ditemukan",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            finish()
+        }else{
+            loadQuestion()
+        }
         loadQuestion()
         showLevelInfoPopup()
     }
@@ -79,49 +95,61 @@ class LevelSatu : AppCompatActivity() {
         effectSound?.start()
     }
 
-    // handle soal level 1
-    private fun getQuestions(): List<Question> {
-        return listOf(
-            Question(R.drawable.soalsatu, listOf(R.drawable.jha, R.drawable.jla, R.drawable.jta), 0),
-            Question(R.drawable.soaldua, listOf(R.drawable.jna, R.drawable.jda, R.drawable.jka), 2),
-            Question(R.drawable.soaltiga, listOf(R.drawable.jpa, R.drawable.jda, R.drawable.jma), 1),
-            Question(R.drawable.soalempat, listOf(R.drawable.jwa, R.drawable.jha, R.drawable.jnga), 0),
-            Question(R.drawable.soallima, listOf(R.drawable.jla, R.drawable.jpa, R.drawable.jga), 1),
-            Question(R.drawable.soalenam, listOf(R.drawable.jma, R.drawable.jta, R.drawable.jga), 0),
-            Question(R.drawable.soaltujuh, listOf(R.drawable.jdha, R.drawable.jna, R.drawable.jha), 2),
-            Question(R.drawable.soaldelapan, listOf(R.drawable.jsa, R.drawable.jla, R.drawable.jma), 1),
-            Question(R.drawable.soalsembilan, listOf(R.drawable.jca, R.drawable.jja, R.drawable.jya), 0),
-            Question(R.drawable.soalsepuluh, listOf(R.drawable.jtha, R.drawable.jta, R.drawable.jma), 1),
-            Question(R.drawable.soalsebelas, listOf(R.drawable.jsa, R.drawable.jka, R.drawable.jpa), 0),
-            Question(R.drawable.soalduabelas, listOf(R.drawable.jya, R.drawable.jga, R.drawable.jja), 2),
-            Question(R.drawable.soaltigabelas, listOf(R.drawable.jsa, R.drawable.jya, R.drawable.jda), 1),
-            Question(R.drawable.soalempatbelas, listOf(R.drawable.jnya, R.drawable.jra, R.drawable.jba), 0),
-            Question(R.drawable.soallimabelas, listOf(R.drawable.jla, R.drawable.jba, R.drawable.jta), 1),
+    private fun getDrawableId(name: String): Int {
+        return resources.getIdentifier(
+            name,
+            "drawable",
+            packageName
         )
     }
 
     private fun loadQuestion() {
-        val question = shuffledQuestions[currentIndex]
-        questionImage.setImageResource(question.questionImage)
 
-        question.answers.shuffled().forEachIndexed { index, res ->
-            answerButtons[index].setImageResource(res)
-            answerButtons[index].tag = res
+        val question = questionList[currentIndex]
+
+        questionImage.setImageResource(
+            getDrawableId(question.questionImage)
+        )
+
+        val options = listOf(
+            question.option1,
+            question.option2,
+            question.option3
+        )
+
+        options.forEachIndexed { index, option ->
+
+            val resId = getDrawableId(option)
+
+            answerButtons[index].setImageResource(resId)
+
+            answerButtons[index].tag = option
+
         }
+
     }
 
     private fun checkAnswer(selectedIndex: Int) {
-        val question = shuffledQuestions[currentIndex]
-        val selectedAnswer = answerButtons[selectedIndex].tag as Int
-        val correctAnswer = question.answers[question.correctAnswerIndex]
+
+        val question = questionList[currentIndex]
+
+        val selectedAnswer = answerButtons[selectedIndex].tag.toString()
+
+        val correctAnswer = question.correctAnswer
 
         if (selectedAnswer == correctAnswer) {
             score++
             playEffect(R.raw.benar)
-            showResultPopup(true, correctAnswer)
+            showResultPopup(
+                true,
+                getDrawableId(correctAnswer)
+            )
         } else {
             playEffect(R.raw.salah)
-            showResultPopup(false, correctAnswer)
+            showResultPopup(
+                false,
+                getDrawableId(correctAnswer)
+            )
         }
     }
 
@@ -143,7 +171,7 @@ class LevelSatu : AppCompatActivity() {
             dialog.dismiss()
             currentIndex++
 
-            if (currentIndex < shuffledQuestions.size) {
+            if(currentIndex < questionList.size) {
                 loadQuestion()
             } else {
                 finishQuiz()
@@ -226,11 +254,5 @@ class LevelSatu : AppCompatActivity() {
         effectSound?.release()
         effectSound = null
     }
-
-    data class Question(
-        val questionImage: Int,
-        val answers: List<Int>,
-        val correctAnswerIndex: Int
-    )
 }
 

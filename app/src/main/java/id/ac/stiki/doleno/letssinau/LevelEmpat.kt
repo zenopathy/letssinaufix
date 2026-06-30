@@ -10,6 +10,8 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import id.ac.stiki.doleno.letssinau.dao.Level4Dao
+import id.ac.stiki.doleno.letssinau.model.Level4Question
 
 class LevelEmpat : AppCompatActivity() {
 
@@ -21,6 +23,9 @@ class LevelEmpat : AppCompatActivity() {
     private lateinit var soundBenar: MediaPlayer
     private lateinit var soundHasil: MediaPlayer
 
+    private lateinit var level4Dao: Level4Dao
+    private lateinit var questionList: MutableList<Level4Question>
+
     private var firstIndex: Int? = null
     private var isBusy = false
     private var score = 0
@@ -29,20 +34,7 @@ class LevelEmpat : AppCompatActivity() {
 
     private lateinit var timer: CountDownTimer
 
-    private val cards = mutableListOf(
-        R.drawable.ha, R.drawable.ha,
-        R.drawable.na, R.drawable.na,
-        R.drawable.ca, R.drawable.ca,
-        R.drawable.ra, R.drawable.ra,
-        R.drawable.ka, R.drawable.ka,
-        R.drawable.da, R.drawable.da,
-        R.drawable.ta, R.drawable.ta,
-        R.drawable.sa, R.drawable.sa,
-        R.drawable.wa, R.drawable.wa,
-        R.drawable.la, R.drawable.la
-    ).shuffled().map {
-        MemoryCard(it)
-    }.toMutableList()
+    private val cards = mutableListOf<MemoryCard>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,6 +46,21 @@ class LevelEmpat : AppCompatActivity() {
         soundClick = MediaPlayer.create(this, R.raw.allclick)
         soundBenar = MediaPlayer.create(this, R.raw.benar)
         soundHasil = MediaPlayer.create(this, R.raw.hasil)
+
+        level4Dao = Level4Dao(this)
+
+        questionList = level4Dao.getAllCards()
+
+        questionList.forEach {
+
+            val resId = getDrawableId(it.imageName)
+
+            cards.add(MemoryCard(resId))
+            cards.add(MemoryCard(resId))
+
+        }
+
+        cards.shuffle()
 
         adapter = MemoryCardAdapter(this, cards) { index ->
             handleCardClick(index)
@@ -206,6 +213,14 @@ class LevelEmpat : AppCompatActivity() {
         }
 
         dialog.show()
+    }
+
+    private fun getDrawableId(name: String): Int {
+        return resources.getIdentifier(
+            name,
+            "drawable",
+            packageName
+        )
     }
 
     override fun onDestroy() {
